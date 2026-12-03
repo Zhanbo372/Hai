@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0876b9">
+<title>DocFlow — Құжат айналымы порталы</title>
+<style>
+:root{--blue:#0876b9;--blue2:#075d96;--navy:#123d5a;--sky:#eaf5fc;--ink:#203746;--muted:#6d8290;--line:#dce7ed;--bg:#f4f8fb;--white:#fff;--green:#27845d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.topline{height:5px;background:var(--blue)}
+.header{background:#fff;border-bottom:1px solid var(--line)}
+.header-inner{max-width:1180px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:45px;height:45px;border-radius:11px;background:linear-gradient(145deg,#0a83c9,#07558b);display:grid;place-items:center;color:#fff;font-size:22px;font-weight:800;box-shadow:0 4px 10px #0876b933}
+.brand-name{font-size:22px;font-weight:800;color:var(--navy);line-height:1.1}.brand-sub{font-size:11px;color:var(--muted);letter-spacing:.3px;margin-top:4px}
+.head-actions{display:flex;align-items:center;gap:10px}.lang{border:1px solid var(--line);background:#fff;border-radius:7px;padding:9px 12px;color:var(--ink)}
+.login{border:0;border-radius:7px;background:var(--blue);color:white;padding:11px 17px;font-weight:700}.login:hover,.primary:hover{background:var(--blue2)}
+.navbar{background:#fff}.nav-inner{max-width:1180px;margin:auto;padding:0 22px;display:flex;gap:5px;overflow:auto}.nav-inner button{white-space:nowrap;border:0;background:transparent;padding:14px 13px;color:#36586c;border-bottom:3px solid transparent}.nav-inner button.active,.nav-inner button:hover{color:var(--blue);border-color:var(--blue)}
+main{max-width:1180px;margin:28px auto;padding:0 22px}.hero{background:linear-gradient(110deg,#075b91,#0784c7);color:#fff;border-radius:15px;padding:34px 38px;display:grid;grid-template-columns:1.5fr .8fr;gap:25px;align-items:center;box-shadow:0 10px 25px #075b9120}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:1px;color:#ccecff;text-transform:uppercase}.hero h1{font-size:32px;line-height:1.2;margin:9px 0 12px}.hero p{max-width:620px;color:#e6f5ff;margin:0 0 20px}.search{display:flex;background:#fff;border-radius:9px;padding:5px;max-width:610px}.search input{border:0;outline:0;flex:1;min-width:0;padding:12px;color:var(--ink)}.search button{border:0;border-radius:7px;background:#f2a23a;color:#253746;padding:0 18px;font-weight:700}.hero-art{justify-self:center;width:170px;height:150px;border:1px solid #ffffff55;border-radius:22px;background:#ffffff16;display:grid;place-items:center;font-size:76px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:30px 0 14px}.section-head h2{font-size:22px;color:var(--navy);margin:0}.section-head p{margin:0;color:var(--muted);font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;min-height:145px;transition:.15s}.tile:hover{transform:translateY(-2px);border-color:#9bcce8;box-shadow:0 7px 18px #123d5a0d}.tile-icon{width:42px;height:42px;border-radius:11px;background:var(--sky);display:grid;place-items:center;font-size:21px;margin-bottom:12px}.tile b{display:block;color:var(--navy);font-size:15px}.tile span{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+.content-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:16px;margin-top:18px}.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}.panel h3{margin:0 0 14px;color:var(--navy);font-size:18px}.service-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}.service{display:flex;gap:11px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:9px}.service-icon{font-size:20px}.service b{font-size:13px;display:block}.service small{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#f2f8fc;border-radius:9px;padding:13px}.stat strong{display:block;color:var(--blue);font-size:25px}.stat small{color:var(--muted)}
+.notice{background:#fff8eb;border:1px solid #f4dfb8;border-radius:9px;padding:12px;color:#75521e;font-size:13px;margin-top:13px}
+.page{display:none}.page.active{display:block}.page-title{font-size:25px;color:var(--navy);margin:0 0 5px}.lead{color:var(--muted);margin:0 0 20px}
+.toolbar{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:15px}.toolbar input{max-width:350px}
+.btn{border:0;border-radius:7px;padding:10px 15px;background:var(--blue);color:#fff;font-weight:700}.btn.light{background:#eaf4fa;color:var(--blue2)}.btn.orange{background:#f2a23a;color:#253746}
+.field{margin:11px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px;color:#3b596a}.field input,.field select,.field textarea,.toolbar input{width:100%;border:1px solid #cbdbe4;border-radius:7px;padding:11px;background:#fff;outline-color:#77bce2}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:590px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:13px}th{background:#f1f7fa;color:#496678}td{background:#fff}.status{display:inline-block;border-radius:20px;padding:4px 9px;background:#edf4f8;color:#376277;font-size:11px}.status.ok{background:#e8f6ee;color:#26754d}.status.wait{background:#fff2df;color:#98601d}
+.empty{padding:25px;text-align:center;color:var(--muted)}.hidden{display:none!important}.modal{background:#f7fbfd;border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+.footer{margin-top:35px;border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:850px){.tiles{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-art{display:none}.content-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.header-inner{padding:13px 15px}.brand-name{font-size:19px}.brand-sub{font-size:10px}.head-actions{gap:5px}.lang{padding:8px}.login{padding:9px 11px}.nav-inner{padding:0 10px}main{padding:0 14px;margin:18px auto}.hero{padding:24px 19px}.hero h1{font-size:25px}.search button{padding:0 11px}.tiles{gap:9px}.tile{padding:13px;min-height:140px}.service-list,.formgrid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header class="header"><div class="header-inner">
+ <a class="brand" href="#" onclick="go('home');return false"><div class="logo">D</div><div><div class="brand-name">DocFlow</div><div class="brand-sub">ЭЛЕКТРОНДЫҚ ҚҰЖАТ АЙНАЛЫМЫ ПОРТАЛЫ</div></div></a>
+ <div class="head-actions"><select class="lang" aria-label="Тіл"><option>ҚАЗ</option><option>РУС</option></select><button class="login" onclick="loginDemo()">Кіру</button></div>
+</div></header>
+<div class="navbar"><nav class="nav-inner">
+ <button class="active" data-page="home">Басты бет</button><button data-page="services">Қызметтер</button><button data-page="documents">Құжаттар</button><button data-page="tasks">Тапсырмалар</button><button data-page="archive">Мұрағат</button><button data-page="about">Жоба туралы</button>
+</nav></div>
+<main>
+<section id="home" class="page active">
+ <div class="hero"><div><div class="eyebrow">Бір платформа — барлық құжат</div><h1>Құжат айналымын<br>оңай әрі жылдам басқарыңыз</h1><p>Құжаттарды онлайн дайындаңыз, тапсырмаларды таратыңыз, орындалу мерзімін бақылаңыз және дайын файлдарды бір жерден сақтаңыз.</p>
+ <div class="search"><input id="globalSearch" placeholder="Қызметті немесе құжатты іздеу..." onkeydown="if(event.key==='Enter')searchAll()"><button onclick="searchAll()">Іздеу</button></div></div><div class="hero-art">▤</div></div>
+ <div class="section-head"><h2>Электрондық қызметтер</h2><p>Жиі қолданылатын бөлімдер</p></div>
+ <div class="tiles">
+  <a class="tile" href="#" onclick="go('documents');return false"><div class="tile-icon">📄</div><b>Құжат жасау</b><span>Жаңа құжат қосу және өңдеу</span></a>
+  <a class="tile" href="#" onclick="go('tasks');return false"><div class="tile-icon">📋</div><b>Тапсырмалар</b><span>Орындаушы мен мерзімді белгілеу</span></a>
+  <a class="tile" href="#" onclick="go('services');return false"><div class="tile-icon">📝</div><b>Сауалнама толтыру</b><span>Онлайн формаларды жіберу</span></a>
+  <a class="tile" href="#" onclick="go('archive');return false"><div class="tile-icon">🗂️</div><b>Электрондық мұрағат</b><span>Құжаттарды іздеу және қарау</span></a>
+ </div>
+ <div class="content-grid">
+  <div class="panel"><h3>Жылдам қолжетімділік</h3><div class="service-list">
+   <a class="service" href="#" onclick="go('documents');return false"><span class="service-icon">＋</span><span><b>Құжатты тіркеу</b><small>Жаңа құжат енгізу</small></span></a>
+   <a class="service" href="#" onclick="go('tasks');return false"><span class="service-icon">✓</span><span><b>Тапсырма беру</b><small>Қызметкерге жіберу</small></span></a>
+   <a class="service" href="#" onclick="go('services');return false"><span class="service-icon">☷</span><span><b>Сауалнама</b><small>Жауаптарды қабылдау</small></span></a>
+   <a class="service" href="#" onclick="go('archive');return false"><span class="service-icon">⌕</span><span><b>Құжатты іздеу</b><small>Мұрағаттан табу</small></span></a>
+  </div></div>
+  <div class="panel"><h3>Жүйе көрсеткіштері</h3><div class="stats"><div class="stat"><strong id="statDocs">0</strong><small>Құжат</small></div><div class="stat"><strong id="statTasks">0</strong><small>Тапсырма</small></div><div class="stat"><strong id="statDone">0</strong><small>Орындалды</small></div></div><div class="notice">Бұл — оқу жобасының демонстрациялық порталы. Мәліметтер осы браузерде сақталады.</div></div>
+ </div>
+</section>
+<section id="services" class="page">
+ <h1 class="page-title">Электрондық қызметтер</h1><p class="lead">Мекеме ішіндегі құжаттар мен сауалнамаларды онлайн басқару.</p>
+ <div class="panel"><h3>Сауалнама жіберу</h3><div class="formgrid"><div class="field"><label>Аты-жөні</label><input id="person" placeholder="Аты-жөніңіз"></div><div class="field"><label>Бөлім / кафедра</label><input id="department" placeholder="Бөлім атауы"></div></div><div class="field"><label>Сауалнама жауабы</label><textarea id="answer" rows="4" placeholder="Жауабыңызды енгізіңіз"></textarea></div><button class="btn" onclick="sendSurvey()">Жауапты жіберу</button><p id="surveyMsg"></p></div>
+ <div class="panel"><h3>Қолжетімді сервистер</h3><div class="service-list"><div class="service">📑 <span><b>Құжаттарды тіркеу</b><small>Құжаттар бөлімінде</small></span></div><div class="service">🔔 <span><b>Мерзімді бақылау</b><small>Тапсырмалар бөлімінде</small></span></div><div class="service">🔎 <span><b>Мұрағаттан іздеу</b><small>Құжат атауы бойынша</small></span></div><div class="service">✍️ <span><b>ЭЦҚ интеграциясы</b><small>Жобаның келесі кезеңі</small></span></div></div></div>
+</section>
+<section id="documents" class="page">
+ <h1 class="page-title">Құжаттар</h1><p class="lead">Құжаттарды тіркеу, мәртебесін бақылау және файл атауын сақтау.</p>
+ <div class="panel"><div class="toolbar"><b>Құжаттар тізімі</b><button class="btn" onclick="toggle('docForm')">＋ Құжат қосу</button></div>
+ <div id="docForm" class="modal hidden"><div class="formgrid"><div class="field"><label>Құжат атауы</label><input id="docName" placeholder="Құжат атауы"></div><div class="field"><label>Жауапты тұлға</label><input id="docOwner" placeholder="Аты-жөні"></div><div class="field"><label>Мәртебесі</label><select id="docStatus"><option>Жаңа</option><option>Тексеруде</option><option>Қол қойылды</option></select></div><div class="field"><label>Файл</label><input type="file" id="docFile"></div></div><button class="btn" onclick="addDoc()">Сақтау</button> <button class="btn light" onclick="toggle('docForm')">Болдырмау</button></div>
+ <div class="table-wrap" id="docTable"></div></div>
+</section>
+<section id="tasks" class="page">
+ <h1 class="page-title">Тапсырмалар</h1><p class="lead">Тапсырма беріп, орындаушы мен аяқталу мерзімін белгілеңіз.</p>
+ <div class="panel"><div class="toolbar"><b>Тапсырмалар тізімі</b><button class="btn" onclick="toggle('taskForm')">＋ Тапсырма қосу</button></div>
+ <div id="taskForm" class="modal hidden"><div class="formgrid"><div class="field"><label>Тапсырма атауы</label><input id="taskName" placeholder="Тапсырма атауы"></div><div class="field"><label>Орындаушы</label><input id="taskOwner" placeholder="Аты-жөні"></div><div class="field"><label>Мерзімі</label><input type="date" id="taskDate"></div><div class="field"><label>Мәртебесі</label><select id="taskStatus"><option>Орындалуда</option><option>Тексеруде</option><option>Орындалды</option></select></div></div><button class="btn" onclick="addTask()">Қосу</button> <button class="btn light" onclick="toggle('taskForm')">Жабу</button></div>
+ <div class="table-wrap" id="taskTable"></div></div>
+</section>
+<section id="archive" class="page">
+ <h1 class="page-title">Электрондық мұрағат</h1><p class="lead">Сақталған құжаттарды атауы немесе жауапты тұлға бойынша іздеңіз.</p>
+ <div class="panel"><div class="toolbar"><b>Мұрағаттағы құжаттар</b><input id="archiveQuery" placeholder="Іздеу..." oninput="render()"></div><div class="table-wrap" id="archiveTable"></div></div>
+</section>
+<section id="about" class="page">
+ <h1 class="page-title">Жоба туралы</h1><p class="lead">START-UP ATU 2026 · Data Science 26-11</p>
+ <div class="panel"><h3>DocFlow жобасының мақсаты</h3><p>Мекеме ішіндегі құжат айналымын құжатты дайындаудан бастап таратуға, толтыруға, электрондық қол қоюға және мұрағаттауға дейін бір платформа арқылы автоматтандыру.</p><h3>Негізгі мүмкіндіктері</h3><ul><li>Құжаттар мен сауалнамаларды тіркеу</li><li>Қызметкерлерге тапсырма тарату және мерзімді бақылау</li><li>Word, Excel және PDF форматына экспорттауды жоспарлау</li><li>ЭЦҚ және QR арқылы растауды келесі кезеңде енгізу</li><li>Электрондық мұрағат пен іздеу</li></ul><div class="notice">DocFlow — eGov.kz порталының мемлекеттік сервис емес, оған ұқсас навигациясы бар оқу жобасы.</div></div>
+</section>
+<footer class="footer"><span>© 2026 DocFlow · START-UP ATU</span><span>Оқу жобасы · Ресми мемлекеттік портал емес</span></footer>
+</main>
+<script>
+const seedDocs=[{name:"Оқу-әдістемелік есеп",owner:"А. Нұрланова",status:"Тексеруде",date:"05.12.2026",file:"—"},{name:"Жүктеме сауалнамасы",owner:"Б. Серікұлы",status:"Жаңа",date:"07.12.2026",file:"—"},{name:"Аттестаттау анкетасы",owner:"Д. Қайратқызы",status:"Қол қойылды",date:"01.12.2026",file:"—"}];
+const seedTasks=[{name:"Оқу-әдістемелік есепті толтыру",owner:"А. Нұрланова",date:"2026-12-05",status:"Орындалуда"},{name:"Жүктеме сауалнамасын жіберу",owner:"Б. Серікұлы",date:"2026-12-07",status:"Тексеруде"},{name:"Аттестаттау анкетасы",owner:"Д. Қайратқызы",date:"2026-12-01",status:"Орындалды"}];
+let docs=JSON.parse(localStorage.getItem("docflow_docs")||"null")||seedDocs;
+let tasks=JSON.parse(localStorage.getItem("docflow_tasks")||"null")||seedTasks;
+function save(){localStorage.setItem("docflow_docs",JSON.stringify(docs));localStorage.setItem("docflow_tasks",JSON.stringify(tasks))}
+function go(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav-inner button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));window.scrollTo({top:0,behavior:"smooth"});render()}
+document.querySelector(".nav-inner").addEventListener("click",e=>{let b=e.target.closest("button[data-page]");if(b)go(b.dataset.page)});
+function toggle(id){document.getElementById(id).classList.toggle("hidden")}
+function badge(s){let c=s==="Орындалды"||s==="Қол қойылды"?"ok":s==="Орындалуда"||s==="Тексеруде"?"wait":"";return `<span class="status ${c}">${s}</span>`}
+function makeTable(rows,task=false){if(!rows.length)return '<div class="empty">Мәлімет табылмады</div>';return `<table><thead><tr><th>${task?"Тапсырма":"Құжат атауы"}</th><th>${task?"Орындаушы":"Жауапты тұлға"}</th><th>${task?"Мерзімі":"Мәртебесі"}</th><th>${task?"Мәртебесі":"Тіркелген күні"}</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.owner)}</td><td>${task?esc(x.date):badge(x.status)}</td><td>${task?badge(x.status):esc(x.date)}</td></tr>`).join("")}</tbody></table>`}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){document.getElementById("docTable").innerHTML=makeTable(docs);document.getElementById("taskTable").innerHTML=makeTable(tasks,true);let q=(document.getElementById("archiveQuery")?.value||"").toLowerCase();document.getElementById("archiveTable").innerHTML=makeTable(docs.filter(d=>(d.name+" "+d.owner).toLowerCase().includes(q)));document.getElementById("statDocs").textContent=docs.length;document.getElementById("statTasks").textContent=tasks.length;document.getElementById("statDone").textContent=tasks.filter(t=>t.status==="Орындалды").length}
+function addDoc(){let name=docName.value.trim(),owner=docOwner.value.trim();if(!name||!owner){alert("Құжат атауы мен жауапты тұлғаны енгізіңіз.");return}docs.unshift({name,owner,status:docStatus.value,date:new Date().toLocaleDateString("kk-KZ"),file:docFile.files[0]?.name||"—"});save();toggle("docForm");docName.value=docOwner.value="";render()}
+function addTask(){let name=taskName.value.trim(),owner=taskOwner.value.trim();if(!name||!owner){alert("Тапсырма атауы мен орындаушыны енгізіңіз.");return}tasks.unshift({name,owner,date:taskDate.value||"Белгіленбеген",status:taskStatus.value});save();toggle("taskForm");taskName.value=taskOwner.value="";render()}
+function sendSurvey(){let p=person.value.trim(),d=department.value.trim(),a=answer.value.trim();if(!p||!d||!a){alert("Барлық өрісті толтырыңыз.");return}document.getElementById("surveyMsg").textContent="Жауабыңыз демо режимде қабылданды. Рақмет!";person.value=department.value=answer.value=""}
+function searchAll(){let q=document.getElementById("globalSearch").value.trim();go("archive");document.getElementById("archiveQuery").value=q;render()}
+function loginDemo(){alert("Бұл демонстрациялық нұсқа. Нақты аккаунттар мен авторизация сервер қосылғаннан кейін енгізіледі.")}
+render();
+</script>
+</body>
+</html>
